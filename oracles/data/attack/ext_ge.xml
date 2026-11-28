@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE r [ <!ENTITY x SYSTEM "ext_secret.txt"> ]>
+<r>&x;</r>

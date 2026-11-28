@@ -1,0 +1,38 @@
+[package]
+name = "axexpat-capi"
+description = "libexpat-compatible C interface (expat.h) over the axexpat crate; a first slice, see the crate documentation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+# keep the artifact names libexpat_capi.{so,a}: the drop-in staging (scripts/build-dropin.sh, oracles/lib.sh) copies them to libexpat.so.1 / libexpat.a
+name = "expat_capi"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[features]
+# libexpat's `XML_TESTING` hooks (`g_reparseDeferralEnabledDefault`,
+# `g_bytesScanned`, `testingAccountingGetCountBytes*`), only for running
+# libexpat's own test suite against this library
+# (`scripts/runtests-check.sh`). Not part of the interface.
+testing = []
+
+[dependencies]
+axexpat = { path = "../axexpat" }
+
+[dev-dependencies]
+# `internal-api` only for the layout the system allocator test exempts.
+axexpat = { path = "../axexpat", features = ["internal-api"] }

@@ -1,0 +1,11 @@
+<!ENTITY % p0 "<!-- lol -->">
+<!ENTITY % p1 "%p0;%p0;%p0;%p0;%p0;%p0;%p0;%p0;%p0;%p0;">
+<!ENTITY % p2 "%p1;%p1;%p1;%p1;%p1;%p1;%p1;%p1;%p1;%p1;">
+<!ENTITY % p3 "%p2;%p2;%p2;%p2;%p2;%p2;%p2;%p2;%p2;%p2;">
+<!ENTITY % p4 "%p3;%p3;%p3;%p3;%p3;%p3;%p3;%p3;%p3;%p3;">
+<!ENTITY % p5 "%p4;%p4;%p4;%p4;%p4;%p4;%p4;%p4;%p4;%p4;">
+<!ENTITY % p6 "%p5;%p5;%p5;%p5;%p5;%p5;%p5;%p5;%p5;%p5;">
+<!ENTITY % p7 "%p6;%p6;%p6;%p6;%p6;%p6;%p6;%p6;%p6;%p6;">
+<!ENTITY % p8 "%p7;%p7;%p7;%p7;%p7;%p7;%p7;%p7;%p7;%p7;">
+<!ENTITY % p9 "%p8;%p8;%p8;%p8;%p8;%p8;%p8;%p8;%p8;%p8;">
+%p9;

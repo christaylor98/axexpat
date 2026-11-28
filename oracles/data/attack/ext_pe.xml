@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE r [ <!ENTITY % e SYSTEM "ext_ext.pe"> %e; ]>
+<r>&frompe;</r>

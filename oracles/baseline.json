@@ -1,0 +1,167 @@
+{
+  "generated": "2026-11-24",
+  "commit": "251c1d6bec06",
+  "gates": {
+    "differential_2_10_0": {
+      "status": "GREEN",
+      "ratchet": {
+        "verdict_diffs": 0,
+        "output_diffs": 0,
+        "rc_diffs": 0
+      },
+      "result": {
+        "files": "3087",
+        "verdict_diffs": "0",
+        "output_diffs": "0",
+        "rc_diffs": "0"
+      }
+    },
+    "differential_2_11_0": {
+      "status": "RED (known)",
+      "ratchet": {
+        "verdict_diffs": 663,
+        "output_diffs": 3,
+        "rc_diffs": 0
+      },
+      "result": {
+        "files": "3087",
+        "verdict_diffs": "663",
+        "output_diffs": "3",
+        "rc_diffs": "0"
+      }
+    },
+    "suite_2_10_0_testing": {
+      "status": "GREEN",
+      "ratchet": {
+        "real_runs": 0,
+        "missing_api_runs": 0,
+        "whitebox_runs": 98
+      },
+      "result": {
+        "checks": "5328",
+        "failed": "98",
+        "passed": "5230",
+        "whitebox_runs": "98",
+        "whitebox_tests": "12",
+        "missing_api_runs": "0",
+        "missing_api_tests": "0",
+        "real_runs": "0",
+        "real_tests": "0"
+      }
+    },
+    "suite_2_11_0_testing": {
+      "status": "RED (known)",
+      "ratchet": {
+        "real_runs": 988,
+        "missing_api_runs": 75,
+        "whitebox_runs": 99
+      },
+      "result": {
+        "checks": "5556",
+        "failed": "1162",
+        "passed": "4394",
+        "whitebox_runs": "99",
+        "whitebox_tests": "13",
+        "missing_api_runs": "75",
+        "missing_api_tests": "9",
+        "real_runs": "988",
+        "real_tests": "91"
+      }
+    },
+    "oom": {
+      "status": "RED (known)",
+      "ratchet": {
+        "shim_aborts": 1538,
+        "mm_aborts": 0,
+        "mm_leaks": 0
+      },
+      "result": {
+        "shim_injections": "2704",
+        "shim_aborts": "1538",
+        "shim_abort_sites": "15",
+        "mm_injections": "538",
+        "mm_aborts": "0",
+        "mm_leaks": "0",
+        "control_c2100_aborts": "0"
+      }
+    },
+    "attacks": {
+      "status": "GREEN",
+      "ratchet": {
+        "diffs_vs_2_10_0": 0,
+        "attacks_not_rejected": 0,
+        "benign_rejected_but_c_accepts": 0
+      },
+      "result": {
+        "rows": "40",
+        "attack_rows": "19",
+        "benign_rows": "16",
+        "ext_rows": "5",
+        "diffs_vs_2_10_0": "0",
+        "attacks_not_rejected": "0",
+        "benign_rejected_but_c_accepts": "0",
+        "diffs_vs_2_11_0_info": "0",
+        "max_rss_mb": "116.8"
+      }
+    },
+    "no_abort_build": {
+      "status": "RED (known)",
+      "ratchet": {
+        "errors": 101
+      },
+      "result": {
+        "errors": "101"
+      }
+    },
+    "tsan": {
+      "status": "GREEN",
+      "ratchet": {
+        "tsan_reports": 0,
+        "driver_mismatches": 0
+      },
+      "result": {
+        "threads": "8",
+        "rounds": "2",
+        "tsan_reports": "0",
+        "driver_mismatches": "0",
+        "driver_exit": "0",
+        "files": "300",
+        "parses": "1200",
+        "mismatches": "0",
+        "oom_runs": "1326",
+        "oom_bad": "0"
+      }
+    },
+    "fuzz": {
+      "status": "GREEN",
+      "ratchet": {
+        "crashes_ours": 0,
+        "timeouts_ours": 0,
+        "diffs_vs_2_10_0": 0
+      },
+      "result": {
+        "secs": "300",
+        "shards": "8",
+        "cases": "920105",
+        "crashes_ours": "0",
+        "timeouts_ours": "0",
+        "diffs_vs_2_10_0": "0",
+        "diffs_vs_2_11_0_info": "96936",
+        "crashes_c": "0"
+      }
+    },
+    "bench": {
+      "status": "INFO",
+      "ratchet": {},
+      "result": {
+        "generated_ours_MBps": "100.9",
+        "generated_c2100_MBps": "172.4",
+        "generated_c2110_MBps": "183.9",
+        "corpus_ours_MBps": "116.8",
+        "corpus_c2100_MBps": "226.0",
+        "corpus_c2110_MBps": "193.6",
+        "load1": "41.65"
+      }
+    }
+  }
+}

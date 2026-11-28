@@ -1,0 +1,59 @@
+name: oracles
+
+# Oracle gates (oracles/). Red gates are allowed to be red: each is a RATCHET against oracles/baseline.json
+# (written by oracles/run-all.sh), so a step fails only if its numbers get WORSE than the recorded baseline.
+# Slow gates (fuzz, tsan, bench) are not run here; run oracles/run-all.sh locally.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  JOBS: "4"
+
+jobs:
+  gates:
+    name: oracle gates (ratchet)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: toolchains and tools
+        run: |
+          rustup show active-toolchain
+          rustup toolchain install nightly --profile minimal --component rust-src
+          sudo apt-get update -qq && sudo apt-get install -y -qq cmake binutils
+      - name: cache C references and corpus
+        uses: actions/cache@v4
+        with:
+          path: |
+            oracles/.cache/c-refs
+            oracles/.cache/xmlconf-src
+          key: oracle-refs-${{ hashFiles('oracles/fetch-c-refs.sh', 'oracles/lib.sh') }}
+      - name: build C references (R_2_10_0, R_2_11_0)
+        run: oracles/fetch-c-refs.sh
+      - name: differential vs C 2.10.0
+        run: oracles/ci-gate.sh differential.sh --ref 2_10_0
+      - name: differential vs C 2.11.0 (known red)
+        if: always()
+        run: oracles/ci-gate.sh differential.sh --ref 2_11_0
+      - name: libexpat 2.10.0 suite
+        if: always()
+        run: oracles/ci-gate.sh suite.sh --ref 2_10_0
+      - name: libexpat 2.11.0 suite (known red)
+        if: always()
+        run: oracles/ci-gate.sh suite.sh --ref 2_11_0
+      - name: OOM sweep (known red)
+        if: always()
+        run: oracles/ci-gate.sh oom.sh
+      - name: entity attacks and benign documents
+        if: always()
+        run: oracles/ci-gate.sh attacks.sh
+      - name: no_global_oom_handling build (known red)
+        if: always()
+        run: oracles/ci-gate.sh no-abort-build.sh
